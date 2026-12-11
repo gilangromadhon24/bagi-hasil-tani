@@ -8,10 +8,10 @@
     "prompt": "UAS Pemrograman Mobile NIM 2401020088: Aplikasi Bagi Hasil Petani Penggarap (nandu/nelon), catat biaya bersama dan panen, rincian bagi hasil per musim"
   },
   "current": {
-    "stage": "build",
-    "message": "Build APK release",
-    "status": "running",
-    "log": ".builder/logs/tour-android.log"
+    "stage": "fix",
+    "message": "Tidak ada tes gagal",
+    "status": "skipped",
+    "log": ".builder/logs/test-android-validasi.log"
   },
   "stages": [
     {
@@ -32,27 +32,32 @@
     {
       "id": "build",
       "title": "Bangun Produk",
-      "status": "running",
-      "progress": 92,
-      "startedAt": "2026-12-11T13:39:36.246Z"
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T13:39:36.246Z",
+      "endedAt": "2026-12-11T14:07:37.206Z"
     },
     {
       "id": "promo",
       "title": "Bahan Promosi",
-      "status": "pending",
-      "progress": 0
+      "status": "skipped",
+      "progress": 0,
+      "endedAt": "2026-12-11T14:07:37.326Z"
     },
     {
       "id": "test",
       "title": "E2E Testing",
-      "status": "pending",
-      "progress": 0
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T14:07:37.435Z",
+      "endedAt": "2026-12-11T14:17:40.318Z"
     },
     {
       "id": "fix",
       "title": "Fix Issue",
-      "status": "pending",
-      "progress": 0
+      "status": "skipped",
+      "progress": 0,
+      "endedAt": "2026-12-11T14:17:40.451Z"
     }
   ],
   "outputs": [
@@ -85,9 +90,61 @@
       "title": "APK Android (debug)",
       "url": "app/build/app/outputs/flutter-apk/app-debug.apk",
       "at": "2026-12-11T13:58:48.377Z"
+    },
+    {
+      "type": "report",
+      "title": "Laporan akhir",
+      "url": "docs/STATUS.md",
+      "at": "2026-12-11T14:17:45.286Z"
     }
   ],
-  "tests": [],
+  "tests": [
+    {
+      "id": "data_master@android",
+      "flow": "data_master",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/data_master.png",
+      "log": ".builder/logs/test-android-data_master.log",
+      "at": "2026-12-11T14:09:04.498Z"
+    },
+    {
+      "id": "musim_baru@android",
+      "flow": "musim_baru",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/musim_baru.png",
+      "log": ".builder/logs/test-android-musim_baru.log",
+      "at": "2026-12-11T14:10:49.638Z"
+    },
+    {
+      "id": "catat_biaya_panen@android",
+      "flow": "catat_biaya_panen",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/catat_biaya_panen.png",
+      "log": ".builder/logs/test-android-catat_biaya_panen.log",
+      "at": "2026-12-11T14:13:05.098Z"
+    },
+    {
+      "id": "bagi_hasil@android",
+      "flow": "bagi_hasil",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/bagi_hasil.png",
+      "log": ".builder/logs/test-android-bagi_hasil.log",
+      "at": "2026-12-11T14:15:24.553Z"
+    },
+    {
+      "id": "validasi@android",
+      "flow": "validasi",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/validasi.png",
+      "log": ".builder/logs/test-android-validasi.log",
+      "at": "2026-12-11T14:17:18.695Z"
+    }
+  ],
   "issues": [],
-  "updatedAt": "2026-12-11T13:58:48.380Z"
+  "updatedAt": "2026-12-11T14:17:45.289Z"
 }

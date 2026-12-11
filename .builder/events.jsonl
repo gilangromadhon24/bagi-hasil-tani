@@ -26,3 +26,25 @@
 {"t":"2026-12-11T13:57:13.876Z","stage":"build","level":"info","msg":"Build APK release"}
 {"t":"2026-12-11T13:58:48.204Z","stage":"build","level":"info","msg":"Hasil baru: APK Android (release)"}
 {"t":"2026-12-11T13:58:48.379Z","stage":"build","level":"info","msg":"Hasil baru: APK Android (debug)"}
+{"t":"2026-12-11T13:58:56.673Z","stage":"build","level":"info","msg":"Menunggu persetujuan hasil build (tab Desain vs Hasil)"}
+{"t":"2026-12-11T14:07:37.212Z","stage":"build","level":"info","msg":"Build disetujui"}
+{"t":"2026-12-11T14:07:37.327Z","stage":"promo","level":"info","msg":"Promo dilewati atas permintaan user"}
+{"t":"2026-12-11T14:07:37.436Z","stage":"test","level":"info","msg":"Menjalankan 5 flow E2E di Android"}
+{"t":"2026-12-11T14:07:37.639Z","stage":"test","level":"info","msg":"Tes data_master (android): running"}
+{"t":"2026-12-11T14:09:04.504Z","stage":"test","level":"info","msg":"Tes data_master (android): pass"}
+{"t":"2026-12-11T14:09:04.632Z","stage":"test","level":"info","msg":"Flow data_master: pass"}
+{"t":"2026-12-11T14:09:04.767Z","stage":"test","level":"info","msg":"Tes musim_baru (android): running"}
+{"t":"2026-12-11T14:10:49.640Z","stage":"test","level":"info","msg":"Tes musim_baru (android): pass"}
+{"t":"2026-12-11T14:10:49.775Z","stage":"test","level":"info","msg":"Flow musim_baru: pass"}
+{"t":"2026-12-11T14:10:49.913Z","stage":"test","level":"info","msg":"Tes catat_biaya_panen (android): running"}
+{"t":"2026-12-11T14:13:05.100Z","stage":"test","level":"info","msg":"Tes catat_biaya_panen (android): pass"}
+{"t":"2026-12-11T14:13:05.230Z","stage":"test","level":"info","msg":"Flow catat_biaya_panen: pass"}
+{"t":"2026-12-11T14:13:05.389Z","stage":"test","level":"info","msg":"Tes bagi_hasil (android): running"}
+{"t":"2026-12-11T14:15:24.555Z","stage":"test","level":"info","msg":"Tes bagi_hasil (android): pass"}
+{"t":"2026-12-11T14:15:24.688Z","stage":"test","level":"info","msg":"Flow bagi_hasil: pass"}
+{"t":"2026-12-11T14:15:24.818Z","stage":"test","level":"info","msg":"Tes validasi (android): running"}
+{"t":"2026-12-11T14:17:18.697Z","stage":"test","level":"info","msg":"Tes validasi (android): pass"}
+{"t":"2026-12-11T14:17:18.863Z","stage":"test","level":"info","msg":"Flow validasi: pass"}
+{"t":"2026-12-11T14:17:40.319Z","stage":"test","level":"info","msg":"5/5 flow E2E lulus di Android"}
+{"t":"2026-12-11T14:17:40.452Z","stage":"fix","level":"info","msg":"Tidak ada tes gagal"}
+{"t":"2026-12-11T14:17:45.288Z","stage":"fix","level":"info","msg":"Hasil baru: Laporan akhir"}
