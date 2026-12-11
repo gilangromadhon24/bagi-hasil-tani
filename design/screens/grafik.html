@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="../tokens.css">
+<style>
+  .seg { display: flex; margin: 0 16px 14px; background: #E9EEE4; border-radius: 12px; padding: 4px; }
+  .seg span { flex: 1; text-align: center; padding: 8px; border-radius: 9px; font-weight: 600; font-size: var(--fs-sm); color: var(--muted); }
+  .seg span.on { background: var(--surface); color: var(--primary-dark); box-shadow: var(--shadow); }
+  .chart { margin: 0 16px; height: 300px; position: relative; }
+  .grid { position: absolute; left: 44px; right: 0; top: 10px; bottom: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+  .grid i { border-top: 1px dashed var(--line); position: relative; }
+  .grid i span { position: absolute; left: -44px; top: -8px; font-size: 10px; color: var(--muted); width: 38px; text-align: right; }
+  .bars { position: absolute; left: 56px; right: 10px; top: 10px; bottom: 40px; display: flex; align-items: flex-end; gap: 18px; }
+  .bars div { flex: 1; background: var(--primary); border-radius: 6px 6px 0 0; position: relative; }
+  .bars div b { position: absolute; top: -18px; left: 0; right: 0; text-align: center; font-size: 10px; }
+  .bars div em { position: absolute; bottom: -34px; left: -8px; right: -8px; text-align: center; font-size: 10px; color: var(--muted); font-style: normal; line-height: 1.2; }
+  .st { display: flex; gap: 10px; margin: 18px 16px 0; }
+  .st .card { flex: 1; padding: 12px; } .st .card b { display: block; font-size: var(--fs-lg); }
+</style></head>
+<body>
+<div class="statusbar"><span>09.48</span><span class="icons">▲ ◉ 85%</span></div>
+<div class="appbar"><h1>Grafik Panen</h1></div>
+<div class="seg"><span class="on">Berat (kg)</span><span>Hasil bersih (Rp)</span></div>
+<div class="card" style="margin:0 16px 0;padding:16px 0 8px">
+<div class="chart">
+  <div class="grid"><i><span>6.000</span></i><i><span>4.500</span></i><i><span>3.000</span></i><i><span>1.500</span></i><i><span>0</span></i></div>
+  <div class="bars">
+    <div style="height:70%"><b>4.200</b><em>MT I<br>2025</em></div>
+    <div style="height:58%"><b>3.500</b><em>MT II<br>2025</em></div>
+    <div style="height:15%;background:var(--danger)"><b>900</b><em>MT III<br>2025</em></div>
+    <div style="height:83%"><b>5.000</b><em>MT I<br>2026</em></div>
+  </div>
+</div></div>
+<div class="st">
+  <div class="card"><span class="muted" style="font-size:11px">Rata-rata/musim</span><b>3.400 kg</b></div>
+  <div class="card"><span class="muted" style="font-size:11px">Panen terbaik</span><b>MT I 2026</b></div>
+</div>
+<div class="navbar"><div><span class="ic">⌂</span>Beranda</div><div><span class="ic">🌾</span>Musim</div><div><span class="ic">👥</span>Data</div><div class="on"><span class="ic">📊</span>Grafik</div></div>
+<div class="gesture"></div>
+</body></html>

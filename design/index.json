@@ -1,0 +1,10 @@
+[
+  {"id":"beranda","title":"Beranda","order":1},
+  {"id":"data","title":"Data Master","order":2},
+  {"id":"musim","title":"Daftar Musim","order":3},
+  {"id":"form_musim","title":"Form Musim","order":4},
+  {"id":"detail_musim","title":"Detail Musim","order":5},
+  {"id":"form_panen","title":"Form Panen","order":6},
+  {"id":"bagi_hasil","title":"Rincian Bagi Hasil","order":7},
+  {"id":"grafik","title":"Grafik Panen","order":8}
+]

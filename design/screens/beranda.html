@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="../tokens.css">
+<style>
+  .hero { margin: 4px 16px 16px; border-radius: var(--r-lg); padding: 20px; color: #fff;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); position: relative; overflow: hidden; }
+  .hero::after { content: '🌾'; position: absolute; right: -6px; bottom: -14px; font-size: 96px; opacity: .18; }
+  .hero .lbl { font-size: var(--fs-sm); opacity: .85; }
+  .hero .big { font-size: var(--fs-2xl); font-weight: 800; margin: 4px 0 12px; }
+  .hero .row { display: flex; gap: 10px; }
+  .hero .mini { flex: 1; background: #ffffff22; border-radius: 12px; padding: 10px; }
+  .hero .mini b { display: block; font-size: var(--fs-lg); }
+  .sec { display: flex; justify-content: space-between; align-items: center; margin: 4px 16px 10px; }
+  .sec h2 { font-size: var(--fs-md); font-weight: 700; } .sec a { color: var(--primary); font-size: var(--fs-sm); font-weight: 600; }
+  .m { margin: 0 16px 12px; display: flex; gap: 12px; align-items: center; }
+  .m .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 22px; }
+  .m .t { font-weight: 700; } .m .s { font-size: var(--fs-xs); color: var(--muted); }
+  .m .r { margin-left: auto; text-align: right; }
+</style></head>
+<body>
+<div class="statusbar"><span>09.41</span><span class="icons">▲ ◉ 87%</span></div>
+<div class="appbar"><h1>Halo, pencatat 👋</h1><span class="muted" style="font-size:22px">⚙</span></div>
+<div class="hero">
+  <div class="lbl">Hasil bersih 2026</div>
+  <div class="big">Rp 41.250.000</div>
+  <div class="row">
+    <div class="mini"><span class="lbl">Musim berjalan</span><b>2</b></div>
+    <div class="mini"><span class="lbl">Musim selesai</span><b>3</b></div>
+    <div class="mini"><span class="lbl">Total panen</span><b>14,2 t</b></div>
+  </div>
+</div>
+<div class="sec"><h2>Musim berjalan</h2><a>Lihat semua</a></div>
+<div class="card m"><div class="ico">🌱</div><div><div class="t">MT I 2026 · Sawah Lor</div><div class="s">Pak Darto ↔ Mas Joko</div><span class="chip nandu" style="margin-top:4px">Nandu ½ : ½</span></div>
+  <div class="r"><div class="s">Bersih</div><div class="money">Rp 24.000.000</div></div></div>
+<div class="card m"><div class="ico">🌾</div><div><div class="t">MT II 2026 · Sawah Kidul</div><div class="s">Bu Sri ↔ Pak Slamet</div><span class="chip nelon" style="margin-top:4px">Nelon ⅓ : ⅔</span></div>
+  <div class="r"><div class="s">Biaya</div><div class="money" style="color:var(--danger)">Rp 3.450.000</div></div></div>
+<div class="fab">＋ Musim baru</div>
+<div class="navbar"><div class="on"><span class="ic">⌂</span>Beranda</div><div><span class="ic">🌾</span>Musim</div><div><span class="ic">👥</span>Data</div><div><span class="ic">📊</span>Grafik</div></div>
+<div class="gesture"></div>
+</body></html>

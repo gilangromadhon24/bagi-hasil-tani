@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder Dashboard</title>
+<style>
+  :root { --bg:#060b14; --panel:#0c1524; --line:#16314f; --text:#d6e6ff; --mute:#6f86a6; --neon:#38b6ff;
+    --ok:#2ee59d; --warn:#ffd23f; --err:#ff5470; --run:#38b6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, #0d2440 0%, var(--bg) 60%); color:var(--text);
+    font:14px/1.5 "Segoe UI", system-ui, sans-serif; min-height:100vh; }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:20px; color:var(--neon); letter-spacing:.5px; text-shadow:0 0 12px #38b6ff66; }
+  .chip { border:1px solid var(--line); padding:2px 10px; border-radius:999px; color:var(--mute); font-size:12px; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; background:var(--err); margin-right:6px; }
+  .dot.on { background:var(--ok); box-shadow:0 0 8px var(--ok); }
+  main { padding:18px 24px; display:grid; gap:18px; grid-template-columns: minmax(0,1fr) 360px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .panel h2 { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--mute); }
+  .stepper { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+  .step { border:1px solid var(--line); border-radius:10px; padding:10px; position:relative; overflow:hidden; }
+  .step .t { font-weight:600; font-size:13px; } .step .s { font-size:11px; color:var(--mute); }
+  .bar { height:4px; background:#0f2238; border-radius:4px; margin-top:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--mute); }
+  .step.done { border-color:#1f6b4f; } .step.done .bar i { background:var(--ok); }
+  .step.running { border-color:var(--run); box-shadow:0 0 14px #38b6ff44; } .step.running .bar i { background:var(--run); animation:pulse 1.2s infinite; }
+  .step.waiting_approval { border-color:var(--warn); } .step.waiting_approval .bar i { background:var(--warn); }
+  .step.failed { border-color:var(--err); } .step.failed .bar i { background:var(--err); }
+  .step.skipped { opacity:.55; }
+  @keyframes pulse { 50% { opacity:.4; } }
+  .banner { display:none; background:#3a3000; border:1px solid var(--warn); color:var(--warn); padding:10px 14px; border-radius:10px; font-weight:600; }
+  .now { font-size:22px; color:#fff; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .tabs button { background:transparent; color:var(--mute); border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .tabs button.on { color:var(--neon); border-color:var(--neon); }
+  .canvas { display:flex; gap:18px; overflow-x:auto; padding-bottom:10px; }
+  .frame { flex:0 0 auto; text-align:center; cursor:zoom-in; }
+  .frame .box { width:234px; height:506px; overflow:hidden; border-radius:18px; border:1px solid var(--line); background:#fff; }
+  .frame iframe { width:390px; height:844px; border:0; transform:scale(.6); transform-origin:0 0; pointer-events:none; }
+  .frame .cap { color:var(--mute); font-size:12px; margin-top:6px; }
+  .cmp { display:flex; gap:12px; align-items:flex-start; margin-bottom:18px; flex-wrap:wrap; }
+  .cmp img { width:200px; border-radius:14px; border:1px solid var(--line); background:#111; }
+  .cmp .lbl { font-size:11px; color:var(--mute); text-align:center; }
+  .phone { width:240px; border:8px solid #1b2a40; border-radius:28px; overflow:hidden; background:#000; margin:0 auto; }
+  .phone img { width:100%; display:block; }
+  pre.log { background:#03070d; border:1px solid var(--line); border-radius:8px; height:260px; overflow:auto; margin:0; padding:10px;
+    font:12px/1.45 Consolas, monospace; color:#9fd2ff; white-space:pre-wrap; }
+  select { background:#03070d; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:3px; max-width:100%; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } td, th { border-bottom:1px solid var(--line); padding:6px; text-align:left; }
+  .pass { color:var(--ok); } .fail { color:var(--err); } .running { color:var(--run); }
+  .md h1,.md h2,.md h3 { color:var(--neon); } .md table td,.md table th { border:1px solid var(--line); }
+  .md code { background:#03070d; padding:1px 4px; border-radius:4px; } .md pre { background:#03070d; padding:10px; border-radius:8px; overflow:auto; }
+  .outs { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+  .out { border:1px solid var(--line); border-radius:10px; padding:10px; } .out a { color:var(--neon); word-break:break-all; }
+  .ev { font-size:12px; border-left:3px solid var(--line); padding:3px 8px; margin-bottom:4px; }
+  .ev.info { border-color:var(--run); } .ev.warn { border-color:var(--warn); } .ev.error { border-color:var(--err); }
+  .ev .tm { color:var(--mute); }
+  .commit { font-size:12px; margin-bottom:8px; } .commit b { color:var(--neon); font-family:Consolas,monospace; }
+  .side { display:flex; flex-direction:column; gap:18px; }
+  #zoom { position:fixed; inset:0; background:#000c; display:none; align-items:center; justify-content:center; z-index:9; }
+  #zoom iframe { width:390px; height:844px; border:0; background:#fff; border-radius:20px; }
+  .muted { color:var(--mute); }
+  @media (max-width:1100px) { main { grid-template-columns:1fr; } .stepper { grid-template-columns:repeat(3,1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appName">Builder</h1>
+  <span class="chip" id="plat">-</span>
+  <span class="chip"><span class="dot" id="conn"></span><span id="connTxt">offline</span></span>
+  <span class="chip" id="upd">-</span>
+  <div class="muted" id="prompt" style="flex-basis:100%;font-size:12px"></div>
+</header>
+<main>
+  <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+    <div class="panel"><h2>Pipeline</h2><div class="stepper" id="stepper"></div></div>
+    <div class="banner" id="banner">⏳ Menunggu persetujuan kamu di chat</div>
+    <div class="panel"><h2>Aktivitas sekarang</h2><div class="now" id="now">-</div></div>
+    <div class="panel">
+      <div class="tabs" id="tabs">
+        <button data-t="design" class="on">Desain</button><button data-t="cmp">Desain vs Hasil</button>
+        <button data-t="prd">PRD</button><button data-t="tests">Tes</button><button data-t="issues">Issue</button>
+        <button data-t="outs">Hasil</button>
+      </div>
+      <div id="t-design"><div class="canvas" id="canvas"></div></div>
+      <div id="t-cmp" hidden></div>
+      <div id="t-prd" class="md" hidden></div>
+      <div id="t-tests" hidden></div>
+      <div id="t-issues" hidden></div>
+      <div id="t-outs" hidden></div>
+    </div>
+    <div class="panel"><h2>Log terminal</h2><select id="logSel"></select><pre class="log" id="log"></pre></div>
+  </div>
+  <div class="side">
+    <div class="panel" id="livePanel" hidden><h2>Live view</h2><div id="live"></div></div>
+    <div class="panel"><h2>Commit</h2><div id="git" class="muted">-</div></div>
+    <div class="panel"><h2>Timeline</h2><div id="events" style="max-height:520px;overflow:auto"></div></div>
+  </div>
+</main>
+<div id="zoom" onclick="this.style.display='none'"><iframe id="zoomF"></iframe></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const F = (p) => '/files/' + p;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S = null, logPath = null, logPinned = false, screens = [];
+
+document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  ['design','cmp','prd','tests','issues','outs'].forEach((t) => $('t-' + t).hidden = t !== b.dataset.t);
+});
+$('logSel').onchange = () => { logPath = $('logSel').value; logPinned = true; loadLog(); };
+
+const dur = (a, b) => { if (!a) return ''; const ms = (b ? new Date(b) : new Date()) - new Date(a); const m = Math.floor(ms/60000); return m >= 60 ? `${Math.floor(m/60)}j ${m%60}m` : `${m}m ${Math.floor(ms/1000)%60}d`; };
+
+async function loadStatus() {
+  const r = await fetch('/api/status').then((r) => r.json());
+  S = r.status; if (!S) return;
+  $('appName').textContent = S.app.name; $('plat').textContent = S.app.platforms.join(' + ');
+  $('prompt').textContent = S.app.prompt; $('upd').textContent = 'update ' + new Date(S.updatedAt).toLocaleTimeString('id-ID');
+  $('stepper').innerHTML = S.stages.map((s) => `<div class="step ${s.status}"><div class="t">${esc(s.title)}</div>
+    <div class="s">${s.status} · ${s.progress||0}% ${s.startedAt ? '· ' + dur(s.startedAt, s.endedAt) : ''}</div><div class="bar"><i style="width:${s.progress||0}%"></i></div></div>`).join('');
+  $('banner').style.display = S.stages.some((s) => s.status === 'waiting_approval') ? 'block' : 'none';
+  $('now').textContent = S.current?.message || '-';
+  const logs = r.logs || [];
+  if (!logPinned && S.current?.log) logPath = S.current.log;
+  if (!logPath && logs.length) logPath = logs[logs.length - 1];
+  $('logSel').innerHTML = logs.map((l) => `<option ${l === logPath ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  $('events').innerHTML = r.events.slice().reverse().map((e) => `<div class="ev ${e.level}"><span class="tm">${new Date(e.t).toLocaleTimeString('id-ID')} · ${esc(e.stage)}</span><br>${esc(e.msg)}</div>`).join('');
+  $('t-tests').innerHTML = S.tests.length ? `<table><tr><th>Flow</th><th>Platform</th><th>Status</th><th>Waktu</th></tr>${S.tests.map((t) => `<tr style="cursor:pointer" onclick="showTest('${esc(t.id)}')"><td>${esc(t.flow)}</td><td>${esc(t.platform)}</td><td class="${t.status}">${t.status}</td><td>${new Date(t.at).toLocaleTimeString('id-ID')}</td></tr>`).join('')}</table><div id="testDetail"></div>` : '<span class="muted">Belum ada tes.</span>';
+  $('t-issues').innerHTML = S.issues.length ? S.issues.map((i) => `<div class="out" style="margin-bottom:8px"><b>${esc(i.id)}</b> [${esc(i.status)}] ${esc(i.title)} <span class="muted">(${esc(i.flow)})</span><ul>${i.attempts.map((a) => `<li class="${a.result}">#${a.n} ${a.result}: ${esc(a.summary)}</li>`).join('')}</ul></div>`).join('') : '<span class="muted">Tidak ada issue.</span>';
+  $('t-outs').innerHTML = S.outputs.length ? `<div class="outs">${S.outputs.map((o) => { const url = /^https?:/.test(o.url) ? o.url : F(o.url); const img = /\.png$/i.test(o.url) ? `<img src="${url}" style="width:100%;border-radius:6px;margin-top:6px">` : ''; return `<div class="out"><div class="muted">${esc(o.type)}</div><a href="${url}" target="_blank">${esc(o.title)}</a><div class="muted" style="font-size:11px">${esc(o.url)}</div>${img}</div>`; }).join('')}</div>` : '<span class="muted">Belum ada hasil.</span>';
+  renderCmp(); renderLive();
+}
+window.showTest = (id) => { const t = S.tests.find((x) => x.id === id); $('testDetail').innerHTML = `<div style="display:flex;gap:12px;margin-top:10px">${t.screenshot ? `<img src="${F(t.screenshot)}?${Date.now()}" style="width:200px;border-radius:12px">` : ''}${t.log ? `<a style="color:var(--neon)" href="${F(t.log)}" target="_blank">${esc(t.log)}</a>` : ''}</div>`; };
+
+async function loadDesign() {
+  try { screens = (await fetch(F('design/index.json') + '?' + Date.now()).then((r) => r.json())).sort((a, b) => a.order - b.order); } catch { screens = []; }
+  $('canvas').innerHTML = screens.length ? screens.map((s) => `<div class="frame" onclick="zoomIn('${s.id}')"><div class="box"><iframe src="${F('design/screens/' + s.id + '.html')}?${Date.now()}"></iframe></div><div class="cap">${s.order}. ${esc(s.title)}</div></div>`).join('') : '<span class="muted">Desain belum dibuat.</span>';
+  renderCmp();
+}
+window.zoomIn = (id) => { $('zoomF').src = F('design/screens/' + id + '.html'); $('zoom').style.display = 'flex'; };
+function renderCmp() {
+  if (!S) return; const t = Date.now();
+  $('t-cmp').innerHTML = screens.length ? screens.map((s) => `<div class="cmp"><div><img src="${F('design/png/' + s.id + '.png')}?${t}" onerror="this.style.opacity=.2"><div class="lbl">${esc(s.title)} · desain</div></div>${S.app.platforms.map((p) => `<div><img src="${F('.builder/artifacts/build/' + p + '/' + s.id + '.png')}?${t}" onerror="this.style.opacity=.2"><div class="lbl">${p} · hasil</div></div>`).join('')}</div>`).join('') : '<span class="muted">-</span>';
+}
+let liveOk = {};
+function renderLive() {
+  if (!S) return;
+  $('live').innerHTML = S.app.platforms.map((p) => `<div class="phone" style="margin-bottom:10px"><img id="live-${p}" onload="liveOk['${p}']=1;document.getElementById('livePanel').hidden=false" onerror="this.parentNode.style.display='none'"></div><div class="lbl muted" style="text-align:center">${p}</div>`).join('');
+  refreshLive();
+}
+function refreshLive() { if (!S) return; S.app.platforms.forEach((p) => { const i = $('live-' + p); if (i) i.src = F('.builder/artifacts/live/' + p + '.png') + '?' + Date.now(); }); }
+setInterval(refreshLive, 3000);
+
+async function loadLog() {
+  if (!logPath) return;
+  const r = await fetch('/api/log?lines=300&path=' + encodeURIComponent(logPath)).then((r) => r.json());
+  const el = $('log'); const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 20;
+  el.textContent = (r.lines || []).join('\n'); if (atBottom) el.scrollTop = el.scrollHeight;
+}
+function md(src) {
+  const lines = src.replace(/\r/g, '').split('\n'); let out = '', inCode = false, list = null, tbl = [];
+  const inl = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  const flushList = () => { if (list) { out += `</${list}>`; list = null; } };
+  const flushTbl = () => { if (tbl.length) { const rows = tbl.filter((r) => !/^\|?\s*:?-{3,}/.test(r)); out += '<table>' + rows.map((r, i) => '<tr>' + r.replace(/^\||\|$/g, '').split('|').map((c) => i ? `<td>${inl(c.trim())}</td>` : `<th>${inl(c.trim())}</th>`).join('') + '</tr>').join('') + '</table>'; tbl = []; } };
+  for (const l of lines) {
+    if (l.startsWith('```')) { flushList(); flushTbl(); out += inCode ? '</pre>' : '<pre>'; inCode = !inCode; continue; }
+    if (inCode) { out += esc(l) + '\n'; continue; }
+    if (/^\s*\|/.test(l)) { flushList(); tbl.push(l.trim()); continue; } else flushTbl();
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { flushList(); out += `<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`; }
+    else if ((m = l.match(/^\s*[-*]\s+(.*)/))) { if (list !== 'ul') { flushList(); out += '<ul>'; list = 'ul'; } out += `<li>${inl(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+\.\s+(.*)/))) { if (list !== 'ol') { flushList(); out += '<ol>'; list = 'ol'; } out += `<li>${inl(m[1])}</li>`; }
+    else if (!l.trim()) flushList();
+    else { flushList(); out += `<p>${inl(l)}</p>`; }
+  }
+  flushList(); flushTbl(); return out;
+}
+async function loadPrd() { try { const t = await fetch(F('docs/PRD.md') + '?' + Date.now()).then((r) => r.ok ? r.text() : ''); $('t-prd').innerHTML = t ? md(t) : '<span class="muted">PRD belum ada.</span>'; } catch {} }
+async function loadGit() { const r = await fetch('/api/git').then((r) => r.json()); $('git').innerHTML = r.commits.length ? r.commits.map((c) => `<div class="commit"><b>${esc(c.hash)}</b> ${esc(c.subject)}<div class="muted">${esc(c.date)} · ${c.files.length} file</div></div>`).join('') : '<span class="muted">Belum ada commit.</span>'; }
+
+function all() { loadStatus().then(loadLog); loadDesign(); loadPrd(); loadGit(); }
+all();
+let poll = null;
+function connect() {
+  const es = new EventSource('/events');
+  es.onopen = () => { $('conn').classList.add('on'); $('connTxt').textContent = 'live'; clearInterval(poll); poll = null; };
+  es.addEventListener('update', (e) => { const a = JSON.parse(e.data);
+    if (a.includes('status')) { loadStatus().then(loadLog); loadGit(); }
+    if (a.includes('log')) loadLog();
+    if (a.includes('design')) loadDesign();
+    if (a.includes('docs')) loadPrd();
+    if (a.includes('promo')) loadStatus(); });
+  es.onerror = () => { $('conn').classList.remove('on'); $('connTxt').textContent = 'polling'; if (!poll) poll = setInterval(all, 3000); };
+}
+connect();
+</script>
+</body>
+</html>

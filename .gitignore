@@ -1,0 +1,5 @@
+app/.env
+.builder/artifacts/
+.builder/logs/
+dist/
+node_modules/

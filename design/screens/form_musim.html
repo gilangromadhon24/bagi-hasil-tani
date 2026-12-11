@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="../tokens.css">
+<style>
+  .sys { display: flex; gap: 10px; }
+  .sys .o { flex: 1; border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 14px; background: var(--surface); }
+  .sys .o.on { border-color: var(--primary); background: var(--primary-soft); }
+  .sys .o b { display: block; font-size: var(--fs-md); } .sys .o span { font-size: var(--fs-xs); color: var(--muted); }
+  .split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+</style></head>
+<body>
+<div class="statusbar"><span>09.44</span><span class="icons">▲ ◉ 86%</span></div>
+<div class="appbar"><span class="back">←</span><h1>Musim baru</h1></div>
+<div class="content">
+  <div class="field"><label>Nama musim</label><div class="input focus">MT I 2026<span class="muted">|</span></div></div>
+  <div class="field"><label>Lahan</label><div class="input">Sawah Lor · 50 are<span class="muted">▾</span></div><div class="muted" style="font-size:11px;margin-top:4px">Pemilik: Pak Darto</div></div>
+  <div class="field"><label>Penggarap</label><div class="input error"><span class="muted">Pilih penggarap</span><span class="muted">▾</span></div><div class="err">Penggarap wajib dipilih</div></div>
+  <div class="field"><label>Tanggal mulai tanam</label><div class="input">12 Januari 2026<span class="muted">📅</span></div></div>
+  <div class="field"><label>Sistem bagi hasil</label>
+    <div class="sys">
+      <div class="o on"><b>Nandu</b><span>Pemilik ½ · Penggarap ½</span><div class="split"><i style="flex:1;background:var(--pemilik)"></i><i style="flex:1;background:var(--penggarap);opacity:.6"></i></div></div>
+      <div class="o"><b>Nelon</b><span>Pemilik ⅓ · Penggarap ⅔</span><div class="split"><i style="flex:1;background:var(--pemilik)"></i><i style="flex:2;background:var(--penggarap);opacity:.6"></i></div></div>
+    </div>
+  </div>
+</div>
+<div style="position:absolute;left:16px;right:16px;bottom:34px" class="btn">Simpan musim</div>
+<div class="gesture"></div>
+</body></html>

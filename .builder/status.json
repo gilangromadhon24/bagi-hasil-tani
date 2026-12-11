@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "Bagi Hasil Tani",
+    "slug": "bagi_hasil",
+    "platforms": [
+      "android"
+    ],
+    "prompt": "UAS Pemrograman Mobile NIM 2401020088: Aplikasi Bagi Hasil Petani Penggarap (nandu/nelon), catat biaya bersama dan panen, rincian bagi hasil per musim"
+  },
+  "current": {
+    "stage": "design",
+    "message": "Menunggu persetujuan PRD & desain",
+    "status": "waiting_approval",
+    "log": ".builder/logs/design-render.log"
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "title": "Prompt & Brief",
+      "status": "done",
+      "progress": 100,
+      "endedAt": "2026-12-11T13:34:29.387Z"
+    },
+    {
+      "id": "design",
+      "title": "PRD & Desain UI",
+      "status": "waiting_approval",
+      "progress": 94,
+      "startedAt": "2026-12-11T13:34:29.570Z"
+    },
+    {
+      "id": "build",
+      "title": "Bangun Produk",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "promo",
+      "title": "Bahan Promosi",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "test",
+      "title": "E2E Testing",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "fix",
+      "title": "Fix Issue",
+      "status": "pending",
+      "progress": 0
+    }
+  ],
+  "outputs": [
+    {
+      "type": "prd",
+      "title": "Brief",
+      "url": "docs/brief.md",
+      "at": "2026-12-11T13:34:29.476Z"
+    },
+    {
+      "type": "prd",
+      "title": "PRD",
+      "url": "docs/PRD.md",
+      "at": "2026-12-11T13:35:14.518Z"
+    },
+    {
+      "type": "design",
+      "title": "Desain UI",
+      "url": "design/",
+      "at": "2026-12-11T13:37:02.870Z"
+    }
+  ],
+  "tests": [],
+  "issues": [],
+  "updatedAt": "2026-12-11T13:37:02.972Z"
+}

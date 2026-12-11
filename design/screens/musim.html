@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="../tokens.css">
+<style>
+  .filters { display: flex; gap: 8px; margin: 0 16px 14px; }
+  .filters span { padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; background: var(--surface); }
+  .filters span.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .ms { margin: 0 16px 12px; }
+  .ms .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .ms .t { font-weight: 800; font-size: var(--fs-md); } .ms .s { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+  .ms .bot { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: var(--fs-sm); }
+</style></head>
+<body>
+<div class="statusbar"><span>09.43</span><span class="icons">▲ ◉ 86%</span></div>
+<div class="appbar"><h1>Musim Tanam</h1><span class="muted" style="font-size:20px">🔍</span></div>
+<div class="filters"><span class="on">Semua (5)</span><span>Berjalan (2)</span><span>Selesai (3)</span></div>
+<div class="card ms"><div class="top"><div><div class="t">MT I 2026</div><div class="s">Sawah Lor · Pak Darto ↔ Mas Joko</div></div><span class="chip run">Berjalan</span></div>
+  <div class="bot"><span class="chip nandu">Nandu ½ : ½</span><span>Bersih <b class="money">Rp 24.000.000</b></span></div></div>
+<div class="card ms"><div class="top"><div><div class="t">MT II 2026</div><div class="s">Sawah Kidul · Bu Sri ↔ Pak Slamet</div></div><span class="chip run">Berjalan</span></div>
+  <div class="bot"><span class="chip nelon">Nelon ⅓ : ⅔</span><span class="muted">Belum panen</span></div></div>
+<div class="card ms"><div class="top"><div><div class="t">MT III 2025</div><div class="s">Tegal Wetan · Pak Darto ↔ Mas Joko</div></div><span class="chip done">Selesai</span></div>
+  <div class="bot"><span class="chip nandu">Nandu ½ : ½</span><span>Rugi <b class="money" style="color:var(--danger)">−Rp 1.000.000</b></span></div></div>
+<div class="card ms"><div class="top"><div><div class="t">MT II 2025</div><div class="s">Sawah Lor · Pak Darto ↔ Mas Joko</div></div><span class="chip done">Selesai</span></div>
+  <div class="bot"><span class="chip nandu">Nandu ½ : ½</span><span>Bersih <b class="money">Rp 18.250.000</b></span></div></div>
+<div class="fab">＋ Musim baru</div>
+<div class="navbar"><div><span class="ic">⌂</span>Beranda</div><div class="on"><span class="ic">🌾</span>Musim</div><div><span class="ic">👥</span>Data</div><div><span class="ic">📊</span>Grafik</div></div>
+<div class="gesture"></div>
+</body></html>

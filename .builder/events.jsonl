@@ -1,0 +1,18 @@
+{"t":"2026-12-11T13:33:58.399Z","stage":"intake","level":"info","msg":"Project Bagi Hasil Tani dibuat (android)"}
+{"t":"2026-12-11T13:33:58.494Z","stage":"intake","level":"info","msg":"Lingkungan: Flutter 3.47.7, Node 24, pm2 7.1.4, Java 21, Maestro (~/.maestro/bin), Android SDK + AVD Pixel_8, Chrome. Windows: iOS tidak tersedia."}
+{"t":"2026-12-11T13:34:29.388Z","stage":"intake","level":"info","msg":"Brief selesai: Riverpod + go_router + sqflite, Android"}
+{"t":"2026-12-11T13:34:29.477Z","stage":"intake","level":"info","msg":"Hasil baru: Brief"}
+{"t":"2026-12-11T13:34:29.571Z","stage":"design","level":"info","msg":"Menulis PRD"}
+{"t":"2026-12-11T13:35:14.519Z","stage":"design","level":"info","msg":"Hasil baru: PRD"}
+{"t":"2026-12-11T13:35:14.606Z","stage":"design","level":"info","msg":"PRD dan token desain selesai, mulai layar"}
+{"t":"2026-12-11T13:36:31.615Z","stage":"design","level":"info","msg":"8 layar HTML selesai, render PNG"}
+{"t":"2026-12-11T13:36:33.965Z","stage":"design","level":"info","msg":"Render beranda.png"}
+{"t":"2026-12-11T13:36:37.187Z","stage":"design","level":"info","msg":"Render data.png"}
+{"t":"2026-12-11T13:36:39.618Z","stage":"design","level":"info","msg":"Render musim.png"}
+{"t":"2026-12-11T13:36:41.994Z","stage":"design","level":"info","msg":"Render form_musim.png"}
+{"t":"2026-12-11T13:36:45.380Z","stage":"design","level":"info","msg":"Render detail_musim.png"}
+{"t":"2026-12-11T13:36:47.691Z","stage":"design","level":"info","msg":"Render form_panen.png"}
+{"t":"2026-12-11T13:36:51.013Z","stage":"design","level":"info","msg":"Render bagi_hasil.png"}
+{"t":"2026-12-11T13:36:53.103Z","stage":"design","level":"info","msg":"Render grafik.png"}
+{"t":"2026-12-11T13:37:02.871Z","stage":"design","level":"info","msg":"Hasil baru: Desain UI"}
+{"t":"2026-12-11T13:37:02.970Z","stage":"design","level":"info","msg":"Menunggu persetujuan PRD & desain"}

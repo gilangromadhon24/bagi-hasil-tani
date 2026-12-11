@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="../tokens.css">
+<style>
+  .calc { margin: 0 16px 14px; }
+  .calc .r { display: flex; justify-content: space-between; padding: 8px 0; font-size: var(--fs-sm); }
+  .calc .r.tot { border-top: 2px solid var(--text); margin-top: 6px; padding-top: 12px; font-size: var(--fs-md); }
+  .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 6px 16px 14px; }
+  .who { display: flex; gap: 12px; margin: 0 16px; }
+  .who .c { flex: 1; border-radius: var(--r-md); padding: 16px; }
+  .who .c .l { font-size: var(--fs-xs); font-weight: 600; } .who .c .n { font-weight: 700; margin-top: 2px; }
+  .who .c .v { font-size: var(--fs-xl); font-weight: 800; margin-top: 8px; }
+  .who .c .p { font-size: var(--fs-xs); opacity: .8; }
+  .badge { margin: 14px 16px; background: var(--primary-soft); color: var(--primary-dark); border-radius: var(--r-md); padding: 12px 14px; font-size: var(--fs-sm); font-weight: 600; }
+</style></head>
+<body>
+<div class="statusbar"><span>09.47</span><span class="icons">▲ ◉ 85%</span></div>
+<div class="appbar"><span class="back">←</span><h1>Rincian bagi hasil</h1><span class="muted">⇪</span></div>
+<div class="muted" style="margin:0 16px 10px;font-size:12px">MT I 2026 · Sawah Lor · <span class="chip nandu">Nandu ½ : ½</span></div>
+<div class="card calc">
+  <div class="r"><span>Hasil kotor <span class="muted">(5.000 kg × Rp 6.000)</span></span><b class="money">Rp 30.000.000</b></div>
+  <div class="r"><span>Biaya bersama <span class="muted">(3 item)</span></span><b class="money" style="color:var(--danger)">− Rp 6.000.000</b></div>
+  <div class="r tot"><b>Hasil bersih</b><b class="money" style="color:var(--primary)">Rp 24.000.000</b></div>
+</div>
+<div class="bar"><i style="flex:1;background:var(--pemilik)"></i><i style="flex:1;background:var(--penggarap)"></i></div>
+<div class="who">
+  <div class="c" style="background:var(--pemilik-soft);color:var(--pemilik)"><div class="l">PEMILIK · ½</div><div class="n" style="color:var(--text)">Pak Darto</div><div class="v money">Rp 12.000.000</div><div class="p">50% hasil bersih</div></div>
+  <div class="c" style="background:var(--penggarap-soft);color:var(--penggarap)"><div class="l">PENGGARAP · ½</div><div class="n" style="color:var(--text)">Mas Joko</div><div class="v money">Rp 12.000.000</div><div class="p">50% hasil bersih</div></div>
+</div>
+<div class="badge">✓ Untung · produktivitas 10,0 ton/ha</div>
+<div class="card" style="margin:0 16px;background:var(--danger-soft);box-shadow:none;font-size:12px">
+  <b style="color:var(--danger)">Contoh jika rugi:</b> kotor Rp 5.000.000, biaya Rp 6.000.000 → masing-masing <b>rugi Rp 500.000</b>.
+</div>
+<div style="position:absolute;left:16px;right:16px;bottom:34px" class="btn outline">Tandai musim selesai</div>
+<div class="gesture"></div>
+</body></html>
