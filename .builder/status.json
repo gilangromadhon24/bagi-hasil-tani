@@ -8,10 +8,10 @@
     "prompt": "UAS Pemrograman Mobile NIM 2401020088: Aplikasi Bagi Hasil Petani Penggarap (nandu/nelon), catat biaya bersama dan panen, rincian bagi hasil per musim"
   },
   "current": {
-    "stage": "design",
-    "message": "Menunggu persetujuan PRD & desain",
-    "status": "waiting_approval",
-    "log": ".builder/logs/design-render.log"
+    "stage": "build",
+    "message": "Semua layar ditulis, flutter analyze + test",
+    "status": "running",
+    "log": ".builder/logs/analyze-test.log"
   },
   "stages": [
     {
@@ -24,15 +24,17 @@
     {
       "id": "design",
       "title": "PRD & Desain UI",
-      "status": "waiting_approval",
-      "progress": 94,
-      "startedAt": "2026-12-11T13:34:29.570Z"
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T13:34:29.570Z",
+      "endedAt": "2026-12-11T13:39:36.139Z"
     },
     {
       "id": "build",
       "title": "Bangun Produk",
-      "status": "pending",
-      "progress": 0
+      "status": "running",
+      "progress": 45,
+      "startedAt": "2026-12-11T13:39:36.246Z"
     },
     {
       "id": "promo",
@@ -75,5 +77,5 @@
   ],
   "tests": [],
   "issues": [],
-  "updatedAt": "2026-12-11T13:37:02.972Z"
+  "updatedAt": "2026-12-11T13:47:11.055Z"
 }
