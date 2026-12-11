@@ -1,0 +1,9 @@
+appId: id.ac.uas.gilang.bagi_hasil_tani
+---
+# Alur 2: buat musim tanam baru, muncul di daftar musim.
+- runFlow: ../subflows/setup_master.yaml
+- runFlow: ../subflows/setup_musim.yaml
+- back
+- assertVisible: "(?s).*MT I 2026.*Sawah Lor.*"
+- assertVisible: "(?s).*Nandu 1/2 : 1/2.*"
+- takeScreenshot: musim_baru

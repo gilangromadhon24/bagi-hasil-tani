@@ -1,0 +1,11 @@
+appId: id.ac.uas.gilang.bagi_hasil_tani
+---
+# Alur 3: catat biaya bersama dan hasil panen.
+- runFlow: ../subflows/setup_master.yaml
+- runFlow: ../subflows/setup_musim.yaml
+- runFlow: ../subflows/setup_biaya_panen.yaml
+- assertVisible: "(?s).*Rp 30\\.000\\.000.*"
+- tapOn:
+    id: tab_biaya
+- assertVisible: "(?s).*Rp 6\\.000\\.000.*"
+- takeScreenshot: catat_biaya_panen

@@ -1,0 +1,13 @@
+appId: id.ac.uas.gilang.bagi_hasil_tani
+---
+# Alur 1: tambah pemilik, penggarap, lahan. Lalu cek hapus pemilik yang dipakai lahan ditolak.
+- runFlow: ../subflows/setup_master.yaml
+- tapOn:
+    id: tab_pemilik
+- tapOn:
+    id: pemilik_1_hapus
+- tapOn:
+    id: btn_konfirmasi_ya
+- assertVisible: "(?s).*masih dipakai di 1 lahan.*"
+- assertVisible: "(?s).*Pak Darto.*"
+- takeScreenshot: data_master

@@ -1,0 +1,32 @@
+appId: id.ac.uas.gilang.bagi_hasil_tani
+---
+# Di Detail Musim: biaya pupuk Rp6.000.000 lalu panen 5.000 kg x Rp6.000.
+- tapOn:
+    id: tab_biaya
+- tapOn:
+    id: fab_tambah_biaya
+- tapOn:
+    id: kategori_pupuk
+- tapOn:
+    id: input_jumlah_biaya
+- inputText: "6000000"
+- hideKeyboard
+- tapOn:
+    id: btn_simpan
+- assertVisible: "(?s).*Total biaya bersama.*"
+- tapOn:
+    id: tab_panen
+- tapOn:
+    id: fab_tambah_panen
+- tapOn:
+    id: input_berat
+- inputText: "5000"
+- tapOn:
+    id: input_harga
+- inputText: "6000"
+- hideKeyboard
+- assertVisible: "(?s).*Rp 30\\.000\\.000.*"
+- takeScreenshot: form_panen
+- tapOn:
+    id: btn_simpan
+- assertVisible: "(?s).*5\\.000 kg.*"

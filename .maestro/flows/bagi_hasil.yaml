@@ -1,0 +1,20 @@
+appId: id.ac.uas.gilang.bagi_hasil_tani
+---
+# Alur 4: rincian bagi hasil nandu sesuai contoh uji soal.
+- runFlow: ../subflows/setup_master.yaml
+- runFlow: ../subflows/setup_musim.yaml
+- runFlow: ../subflows/setup_biaya_panen.yaml
+- tapOn:
+    id: btn_lihat_bagi_hasil
+- assertVisible: "(?s).*Rp 30\\.000\\.000.*"
+- assertVisible: "(?s).*Rp 24\\.000\\.000.*"
+- assertVisible:
+    id: nilai_pemilik
+    text: "Rp 12.000.000"
+- assertVisible:
+    id: nilai_penggarap
+    text: "Rp 12.000.000"
+- takeScreenshot: bagi_hasil
+- tapOn:
+    id: btn_tandai_selesai
+- assertVisible: "(?s).*Musim ditandai selesai.*"

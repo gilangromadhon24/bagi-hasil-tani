@@ -27,7 +27,7 @@ class ShellScreen extends StatelessWidget {
           for (final t in _tabs)
             NavigationDestination(
               icon: Sid(t.$1, child: Icon(t.$2)),
-              selectedIcon: Icon(t.$3),
+              selectedIcon: Sid(t.$1, child: Icon(t.$3)),
               label: t.$4,
             ),
         ],

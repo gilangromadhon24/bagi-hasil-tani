@@ -9,9 +9,9 @@
   },
   "current": {
     "stage": "build",
-    "message": "Semua layar ditulis, flutter analyze + test",
+    "message": "Build APK release",
     "status": "running",
-    "log": ".builder/logs/analyze-test.log"
+    "log": ".builder/logs/tour-android.log"
   },
   "stages": [
     {
@@ -33,7 +33,7 @@
       "id": "build",
       "title": "Bangun Produk",
       "status": "running",
-      "progress": 45,
+      "progress": 92,
       "startedAt": "2026-12-11T13:39:36.246Z"
     },
     {
@@ -73,9 +73,21 @@
       "title": "Desain UI",
       "url": "design/",
       "at": "2026-12-11T13:37:02.870Z"
+    },
+    {
+      "type": "app",
+      "title": "APK Android (release)",
+      "url": "dist/bagi_hasil-1.0.0-release.apk",
+      "at": "2026-12-11T13:58:48.123Z"
+    },
+    {
+      "type": "app",
+      "title": "APK Android (debug)",
+      "url": "app/build/app/outputs/flutter-apk/app-debug.apk",
+      "at": "2026-12-11T13:58:48.377Z"
     }
   ],
   "tests": [],
   "issues": [],
-  "updatedAt": "2026-12-11T13:47:11.055Z"
+  "updatedAt": "2026-12-11T13:58:48.380Z"
 }
